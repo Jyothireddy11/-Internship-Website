@@ -6,7 +6,13 @@
 
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(135deg, #e0e7ff, #f5f3ff);
+
+    /* Updated natural lavender background */
+    background:
+        radial-gradient(ellipse at 0% 75%, rgba(196, 181, 253, 0.35), transparent 45%),
+        radial-gradient(ellipse at 100% 25%, rgba(221, 214, 254, 0.45), transparent 45%),
+        linear-gradient(120deg, #fbfaff, #eeeaff, #faf8ff);
+
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -17,10 +23,13 @@ body {
 .container {
     width: 100%;
     max-width: 460px;
+    margin: auto;
 }
 
 .form-box {
     background: white;
+    width: 100%;
+    max-width: 100%;
     padding: 35px;
     border-radius: 18px;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.09);
@@ -63,6 +72,7 @@ body {
 
 .form-box input {
     width: 100%;
+    min-width: 0;
     padding: 13px;
     border: 1px solid #dbe2ef;
     border-radius: 8px;
@@ -78,9 +88,11 @@ body {
 
 .password-box {
     position: relative;
+    width: 100%;
 }
 
 .password-box input {
+    width: 100%;
     padding-right: 65px;
 }
 
@@ -97,6 +109,7 @@ body {
 
 .form-box button.main-btn {
     width: 100%;
+    max-width: 100%;
     padding: 14px;
     background: #4f46e5;
     color: white;
@@ -111,31 +124,6 @@ body {
     background: #3730a3;
 }
 
-.form-box .bottom-text {
-    text-align: center;
-    margin-top: 22px;
-    margin-bottom: 0;
-}
-
-.form-box a {
-    color: #4f46e5;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.message {
-    color: #dc2626 !important;
-    text-align: center;
-    margin-bottom: 15px;
-}
-
-@media (max-width: 480px) {
-    .form-box {
-        padding: 25px 20px;
-    }
-}
-
-/* Fix bottom login text alignment */
 .form-box .bottom-text {
     display: flex;
     justify-content: center;
@@ -153,15 +141,23 @@ body {
     white-space: nowrap;
 }
 
+.form-box a {
+    color: #4f46e5;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.message {
+    color: #dc2626 !important;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
 html,
 body {
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
-}
-
-* {
-    box-sizing: border-box;
 }
 
 input,
@@ -169,55 +165,7 @@ button {
     max-width: 100%;
 }
 
-@media (max-width: 480px) {
-    .container {
-        width: 100%;
-        padding: 0 10px;
-    }
-
-    .form-box {
-        width: 100%;
-        padding: 25px 20px;
-    }
-}
-
-/* Mobile responsive fix for login and registration */
-
-html,
-body {
-    width: 100%;
-    overflow-x: hidden;
-}
-
-.container {
-    width: 100%;
-    max-width: 460px;
-    margin: auto;
-}
-
-.form-box {
-    width: 100%;
-    max-width: 100%;
-}
-
-.form-box input {
-    width: 100%;
-    min-width: 0;
-}
-
-.password-box {
-    width: 100%;
-}
-
-.password-box input {
-    width: 100%;
-    padding-right: 65px;
-}
-
-.toggle-password {
-    right: 10px;
-}
-
+/* Mobile responsive design */
 @media screen and (max-width: 480px) {
     body {
         padding: 20px 12px;
@@ -225,9 +173,11 @@ body {
 
     .container {
         width: 100%;
+        padding: 0 10px;
     }
 
     .form-box {
+        width: 100%;
         padding: 25px 18px;
     }
 }
