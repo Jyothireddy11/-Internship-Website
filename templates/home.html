@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .home-box {
+            text-align: center;
+            padding: 45px 35px;
+        }
+
+        .home-box h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logout-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: #4f46e5;
+            color: white !important;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: #3730a3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="form-box home-box">
+
+            <h1>Welcome to Home, {{ username }}</h1>
+
+            <a href="{{ url_for('logout') }}" class="logout-btn">
+                Logout
+            </a>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

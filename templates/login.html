@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - My Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <form class="form-box login-box" action="/login" method="POST">
+
+            <div class="logo">✦</div>
+
+            <h1>Welcome Back!</h1>
+            <p>Login to continue to your account.</p>
+
+            {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+            <p class="message">{{ message }}</p>
+            {% endfor %}
+            {% endwith %}
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email address" required>
+
+            <label>Password</label>
+            <div class="password-box">
+                <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+
+                <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)">
+                    Show
+                </button>
+            </div>
+
+            <button type="submit" class="main-btn">Login</button>
+
+            <p class="bottom-text">
+                Don't have an account?
+                <a href="/register">Register</a>
+            </p>
+
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
